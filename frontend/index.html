@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мониторинг конкурентов — AI Ассистент</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Мониторинг конкурентов</h1>
+        <p class="tagline">Анализ текста, изображений и сайтов</p>
+    </header>
+
+    <nav class="nav">
+        <button type="button" class="nav-btn active" data-tab="text">Текст</button>
+        <button type="button" class="nav-btn" data-tab="image">Изображение</button>
+        <button type="button" class="nav-btn" data-tab="parse">Парсинг</button>
+        <button type="button" class="nav-btn" data-tab="history">История</button>
+    </nav>
+
+    <main class="main">
+        <section id="text-tab" class="tab-content active">
+            <label for="competitor-text">Текст конкурента для анализа</label>
+            <textarea id="competitor-text" rows="8" placeholder="Вставьте текст с сайта, рекламы или описания конкурента (минимум 10 символов)…"></textarea>
+            <button type="button" id="analyze-text-btn" class="btn btn-primary">Анализировать текст</button>
+        </section>
+
+        <section id="image-tab" class="tab-content">
+            <div id="upload-zone" class="upload-zone">
+                <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+                <div class="upload-content">
+                    <p>Перетащите изображение сюда или нажмите для выбора</p>
+                    <p class="upload-hint">Баннер, скриншот сайта, упаковка товара — JPEG, PNG, WebP, GIF до 10 МБ</p>
+                </div>
+            </div>
+            <div id="preview-container" class="preview-container" hidden>
+                <img id="image-preview" alt="Превью" class="image-preview">
+                <button type="button" id="remove-image" class="btn btn-ghost">Удалить</button>
+            </div>
+            <button type="button" id="analyze-image-btn" class="btn btn-primary" disabled>Анализировать изображение</button>
+        </section>
+
+        <section id="parse-tab" class="tab-content">
+            <label for="url-input">URL сайта для парсинга и анализа</label>
+            <input type="url" id="url-input" placeholder="https://example.com" class="input-url">
+            <button type="button" id="parse-btn" class="btn btn-primary">Парсить и анализировать</button>
+        </section>
+
+        <section id="history-tab" class="tab-content">
+            <div class="history-header">
+                <h2>Последние 10 запросов</h2>
+                <button type="button" id="clear-history-btn" class="btn btn-ghost">Очистить историю</button>
+            </div>
+            <div id="history-list" class="history-list"></div>
+        </section>
+    </main>
+
+    <section id="results-section" class="results-section" hidden>
+        <div class="results-header">
+            <h2>Результаты</h2>
+            <button type="button" id="close-results" class="btn btn-ghost">Закрыть</button>
+        </div>
+        <div id="results-content" class="results-content"></div>
+    </section>
+
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Анализ…</p>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
